@@ -1,0 +1,11 @@
+services:
+  - type: web
+    runtime: node
+    name: promptpix
+    plan: free
+    buildCommand: npm ci --ignore-scripts --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: REPLICATE_API_TOKEN
+        sync: false
