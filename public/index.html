@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Görselinizi metin promptuyla kolayca değiştirin. Kayıt ve API anahtarı gerekmez." />
+    <title>PromptPix — Görselini promptla değiştir</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="PromptPix ana sayfa">PromptPix</a>
+      <span class="badge">Kayıt gerekmez</span>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">AI GÖRÜNTÜDEN GÖRÜNTÜYE</p>
+        <h1>Görselini promptla değiştir.</h1>
+        <p class="hero-text">Bir görsel yükle, nasıl değiştirmek istediğini anlat. API anahtarı girmeden sonucu al.</p>
+      </section>
+      <section class="workspace" aria-label="Görsel düzenleme aracı">
+        <div class="panel controls">
+          <label class="step-label" for="image-input">1. Görselini yükle</label>
+          <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Görsel seçmek için tıkla veya sürükle">
+            <div id="upload-empty" class="upload-empty">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong>Görseli buraya sürükle</strong>
+              <span>veya seçmek için tıkla</span>
+              <small>JPG, PNG, WebP veya GIF · en fazla 8 MB</small>
+            </div>
+            <img id="image-preview" class="image-preview" alt="Yüklenecek görsel önizlemesi" hidden />
+          </div>
+          <label class="step-label" for="prompt">2. Nasıl değiştirmek istiyorsun?</label>
+          <textarea id="prompt" rows="5" maxlength="1000" placeholder="Örn. Bu fotoğrafı sulu boya tablosuna çevir, yüzü ve pozisyonu koru."></textarea>
+          <div class="prompt-meta"><span id="prompt-count">0 / 1000</span></div>
+          <button id="generate-button" type="button" disabled>Görseli oluştur</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="panel result-panel">
+          <div class="result-heading">
+            <span class="step-label">3. Sonucun</span>
+            <span class="result-dot" aria-hidden="true"></span>
+          </div>
+          <div id="result-empty" class="result-empty">
+            <span class="result-icon" aria-hidden="true">◇</span>
+            <p>Oluşturulan görsel burada görünecek.</p>
+          </div>
+          <div id="result-content" class="result-content" hidden>
+            <img id="result-image" class="result-image" alt="Promptla oluşturulan görsel" />
+            <a id="download-link" class="download-link" href="#" target="_blank" rel="noopener">Görseli aç / indir</a>
+          </div>
+        </div>
+      </section>
+      <p class="footnote">Görseliniz yalnızca üretim için Replicate’a iletilir ve sunucuda kalıcı olarak saklanmaz. API anahtarı tarayıcıya verilmez.</p>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
