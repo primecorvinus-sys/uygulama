@@ -242,7 +242,7 @@ export function createAppServer(options = {}) {
 const isMain = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
 if (isMain) {
   const port = Number(process.env.PORT) || 3000;
-  createAppServer().listen(port, () => {
+  createAppServer().listen(port, '0.0.0.0', () => {
     console.log(`PromptPix listening on http://localhost:${port}`);
   });
 }
